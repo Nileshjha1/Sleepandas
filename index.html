@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>sleepandas — viral content, dream quality</title>
+<meta name="description" content="sleepandas — viral clips made for night owls. Watch on YouTube, Instagram & Facebook.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230A0E1A'/%3E%3Cellipse cx='28' cy='25' rx='11.5' ry='12.5' fill='%23F5F1E8' transform='rotate(-12 28 25)'/%3E%3Cellipse cx='72' cy='25' rx='11.5' ry='12.5' fill='%23F5F1E8' transform='rotate(12 72 25)'/%3E%3Cpath d='M50 34C22 34 9 55 13 71C17 87 33 92 50 92C67 92 83 87 87 71C91 55 78 34 50 34Z' fill='%23F5F1E8'/%3E%3Cpath d='M30 55Q40 46 50 54' stroke='%230A0E1A' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Cpath d='M50 54Q60 46 70 55' stroke='%230A0E1A' stroke-width='3.2' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='50' cy='66' rx='4.6' ry='3.4' fill='%230A0E1A'/%3E%3Cpath d='M87 7A9 9 0 1 0 87 25A6.6 6.6 0 1 1 87 7Z' fill='%23FFC857'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0A0E1A;
+  --bg-alt:#12172A;
+  --bg-alt2:#1B2140;
+  --ink:#F5F1E8;
+  --ink-dim:#9BA2BE;
+  --violet:#8B7FFF;
+  --violet-soft:rgba(139,127,255,.16);
+  --gold:#FFC857;
+  --gold-soft:rgba(255,200,87,.16);
+  --line:rgba(245,241,232,.12);
+  --line-strong:rgba(245,241,232,.22);
+  --shadow:0 30px 80px rgba(0,0,0,.45);
+  --radius:22px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html.day{
+  --bg:#F3EEE2;
+  --bg-alt:#EAE3D2;
+  --bg-alt2:#DFD6BE;
+  --ink:#171A2B;
+  --ink-dim:#5E6178;
+  --violet:#6C5CE7;
+  --violet-soft:rgba(108,92,231,.12);
+  --gold:#B9791A;
+  --gold-soft:rgba(185,121,26,.14);
+  --line:rgba(23,26,43,.12);
+  --line-strong:rgba(23,26,43,.22);
+  --shadow:0 30px 70px rgba(23,26,43,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  transition:background .6s var(--ease),color .6s var(--ease);
+  cursor:default;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+}
+::selection{background:var(--violet);color:#fff;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px;}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+@media(max-width:640px){.wrap{padding:0 20px;}}
+
+.eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);display:inline-block;}
+
+h1,h2,h3{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;}
+
+/* ---------- STAR CANVAS ---------- */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s var(--ease);}
+html.day #stars{opacity:.15;}
+
+/* ---------- CINEMATIC LAYER: grain + progress + smooth scroll ---------- */
+.grain{
+  position:fixed;inset:-200px;z-index:9998;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift 8s steps(8) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0);}25%{transform:translate(-2%,2%);}50%{transform:translate(2%,-1%);}75%{transform:translate(-1%,-2%);}100%{transform:translate(0,0);}
+}
+.progress-bar{position:fixed;top:0;left:0;width:100%;height:2px;z-index:9997;background:transparent;}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--violet),var(--gold));transform-origin:left;box-shadow:0 0 12px var(--gold);}
+
+#smoothWrapper{position:relative;z-index:2;}
+#smoothWrapper.is-fixed{position:fixed;top:0;left:0;width:100%;height:100vh;overflow:hidden;z-index:2;}
+#smoothContent{will-change:transform;}
+
+/* cinematic scrub hooks */
+.hero-inner{transition:opacity .2s linear;}
+.section-head h2 .word{display:inline-block;will-change:transform,opacity;}
+.magnetic{will-change:transform;}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s var(--ease), background .6s var(--ease);
+}
+header.scrolled{border-bottom:1px solid var(--line);}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;max-width:1240px;margin:0 auto;}
+@media(max-width:640px){nav{padding:14px 20px;}}
+
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:38px;height:38px;flex-shrink:0;}
+.brand-word{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.15rem;letter-spacing:-.01em;}
+.brand-word span{color:var(--gold);}
+
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:.92rem;font-weight:500;color:var(--ink-dim);
+  position:relative;padding:4px 0;transition:color .3s var(--ease);
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-2px;width:0;height:1.5px;
+  background:var(--gold);transition:width .35s var(--ease);
+}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-actions{display:flex;align-items:center;gap:14px;}
+
+.mode-toggle{
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .4s var(--ease), border-color .3s;
+  position:relative;overflow:hidden;
+}
+.mode-toggle:hover{transform:rotate(-14deg) scale(1.06);border-color:var(--gold);}
+.mode-toggle svg{width:20px;height:20px;transition:opacity .3s, transform .5s var(--ease);}
+.mode-toggle .sun{position:absolute;opacity:0;transform:scale(.4) rotate(-90deg);}
+html.day .mode-toggle .moon{opacity:0;transform:scale(.4) rotate(90deg);}
+html.day .mode-toggle .sun{opacity:1;transform:scale(1) rotate(0);position:relative;}
+
+.cta-btn{
+  font-weight:600;font-size:.88rem;
+  background:var(--ink);color:var(--bg);
+  padding:11px 22px;border-radius:100px;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18);}
+.cta-btn svg{width:15px;height:15px;}
+
+.burger{
+  display:none;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-strong);
+  align-items:center;justify-content:center;
+  flex-direction:column;gap:5px;
+}
+.burger span{width:18px;height:1.6px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease),opacity .25s;}
+.burger.open span:nth-child(1){transform:translateY(6.6px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:95;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:32px;gap:8px;
+  transform:translateY(-100%);opacity:0;
+  transition:transform .55s var(--ease), opacity .4s;
+  pointer-events:none;
+}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+.mobile-menu a{
+  font-family:'Fredoka',sans-serif;font-size:2.1rem;font-weight:600;
+  padding:14px 0;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.mobile-menu .mm-cta{margin-top:28px;}
+
+@media(max-width:860px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .cta-btn span{display:none;}
+  .cta-btn{padding:11px;border-radius:50%;}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;padding:150px 32px 80px;z-index:2;
+}
+.hero-inner{max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+@media(max-width:960px){.hero-inner{grid-template-columns:1fr;text-align:center;}}
+
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);margin-bottom:26px;}
+.hero .line{overflow:hidden;display:block;}
+.hero .line span{display:block;transform:translateY(110%);transition:transform 1s var(--ease);}
+.hero.loaded .line span{transform:translateY(0);}
+.hero .line:nth-child(1) span{transition-delay:.05s;}
+.hero .line:nth-child(2) span{transition-delay:.16s;}
+.hero .line:nth-child(3) span{transition-delay:.27s;}
+.hero h1 .accent{color:var(--gold);font-style:italic;}
+
+.hero p.sub{
+  font-size:1.15rem;color:var(--ink-dim);max-width:480px;line-height:1.6;margin-bottom:38px;
+  opacity:0;transform:translateY(16px);transition:all .9s var(--ease) .45s;
+}
+.hero.loaded p.sub{opacity:1;transform:translateY(0);}
+@media(max-width:960px){.hero p.sub{margin-left:auto;margin-right:auto;}}
+
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;opacity:0;transform:translateY(16px);transition:all .9s var(--ease) .58s;}
+.hero.loaded .hero-ctas{opacity:1;transform:translateY(0);}
+@media(max-width:960px){.hero-ctas{justify-content:center;}}
+
+.btn-primary{
+  background:var(--gold);color:#191305;font-weight:700;font-size:.95rem;
+  padding:16px 30px;border-radius:100px;display:flex;align-items:center;gap:10px;
+  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  box-shadow:0 0 0 0 var(--gold-soft);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px var(--gold-soft);}
+.btn-secondary{
+  border:1px solid var(--line-strong);padding:16px 28px;border-radius:100px;
+  font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:10px;
+  transition:all .4s var(--ease);
+}
+.btn-secondary:hover{border-color:var(--ink);transform:translateY(-3px);}
+
+/* sleeping bear */
+.bear-stage{position:relative;display:flex;align-items:center;justify-content:center;height:420px;}
+@media(max-width:960px){.bear-stage{height:300px;margin-top:10px;}}
+.bear{width:300px;animation:breathe 4.2s ease-in-out infinite;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));}
+@media(max-width:960px){.bear{width:220px;}}
+@keyframes breathe{
+  0%,100%{transform:scale(1) translateY(0);}
+  50%{transform:scale(1.035) translateY(-6px);}
+}
+.zzz{position:absolute;font-family:'Fredoka',sans-serif;color:var(--violet);font-weight:600;opacity:0;pointer-events:none;}
+.zzz1{top:6%;right:18%;font-size:1.6rem;animation:floatz 3.6s ease-in var(--ease) infinite;}
+.zzz2{top:14%;right:8%;font-size:1.1rem;animation:floatz 3.6s ease-in var(--ease) infinite 1.2s;}
+.zzz3{top:20%;right:26%;font-size:.8rem;animation:floatz 3.6s ease-in var(--ease) infinite 2.4s;}
+@keyframes floatz{
+  0%{opacity:0;transform:translateY(0) rotate(-6deg);}
+  15%{opacity:.85;}
+  85%{opacity:.15;}
+  100%{opacity:0;transform:translateY(-70px) rotate(8deg);}
+}
+.glow-ring{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--violet-soft),transparent 70%);filter:blur(10px);animation:pulse 5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1);}50%{opacity:1;transform:scale(1.08);}}
+
+.scroll-cue{
+  position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--ink-dim);font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.12em;
+  opacity:0;transition:opacity 1s var(--ease) 1s;
+}
+.hero.loaded .scroll-cue{opacity:.7;}
+.scroll-cue .stick{width:1px;height:34px;background:linear-gradient(var(--ink-dim),transparent);position:relative;overflow:hidden;}
+.scroll-cue .stick::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:scrolldrop 2s ease-in-out infinite;}
+@keyframes scrolldrop{0%{top:-100%;}60%,100%{top:100%;}}
+@media(max-width:640px){.scroll-cue{display:none;}}
+
+/* ---------- MARQUEE ---------- */
+.marquee-strip{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:22px 0;overflow:hidden;position:relative;z-index:2;background:var(--bg-alt);
+}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+.marquee-track span{
+  font-family:'Fredoka',sans-serif;font-size:1.5rem;font-weight:500;
+  padding:0 34px;white-space:nowrap;color:var(--ink-dim);display:flex;align-items:center;gap:16px;
+}
+.marquee-track span i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;}
+.marquee-track span b{color:var(--ink);font-weight:600;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- SECTION GENERIC ---------- */
+section{position:relative;z-index:2;padding:130px 0;}
+@media(max-width:640px){section{padding:90px 0;}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(2rem,4.4vw,3.1rem);}
+.section-head p{color:var(--ink-dim);font-size:1.08rem;margin-top:16px;line-height:1.65;}
+
+/* ---------- CONTENT CARDS ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+@media(max-width:960px){.card-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.card-grid{grid-template-columns:1fr;}}
+
+.card{
+  perspective:900px;
+}
+.card-inner{
+  position:relative;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--bg-alt),var(--bg-alt2));
+  padding:26px;height:340px;display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;transition:transform .12s linear, border-color .4s;
+  will-change:transform;
+}
+.card:hover .card-inner{border-color:var(--line-strong);}
+.card-thumb{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+  opacity:.55;transform:scale(1.02);transition:opacity .5s var(--ease), transform .6s var(--ease);
+}
+.card:hover .card-thumb{opacity:.8;transform:scale(1.08);}
+.card-shade{
+  position:absolute;inset:0;z-index:0;
+  background:linear-gradient(180deg, rgba(10,14,26,.15) 0%, rgba(10,14,26,.35) 45%, rgba(10,14,26,.92) 100%);
+}
+html.day .card-shade{background:linear-gradient(180deg, rgba(243,238,226,.15) 0%, rgba(243,238,226,.4) 45%, rgba(243,238,226,.94) 100%);}
+.card-glow{
+  position:absolute;inset:0;opacity:0;transition:opacity .4s;z-index:0;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), var(--violet-soft), transparent 60%);
+}
+.card:hover .card-glow{opacity:1;}
+.card-tag{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;position:relative;z-index:1;}
+.card-play{
+  width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+  transition:transform .4s var(--ease);
+}
+.card:hover .card-play{transform:scale(1.12);}
+.card-play svg{width:18px;height:18px;margin-left:2px;}
+.card h3{font-size:1.35rem;position:relative;z-index:1;margin-bottom:6px;}
+.card p{color:var(--ink-dim);font-size:.9rem;position:relative;z-index:1;}
+.card-bottom{position:relative;z-index:1;}
+
+/* ---------- ABOUT / MANIFESTO ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px;}}
+.about-visual{
+  position:relative;border-radius:var(--radius);border:1px solid var(--line);
+  background:radial-gradient(circle at 30% 20%, var(--violet-soft), transparent 60%), var(--bg-alt);
+  aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+}
+.about-visual .bear-mini{width:56%;animation:breathe 4.2s ease-in-out infinite;}
+.about-text p{color:var(--ink-dim);font-size:1.12rem;line-height:1.75;margin-bottom:20px;}
+.about-text p b{color:var(--ink);font-weight:600;}
+.stat-row{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap;}
+.stat b{font-family:'Fredoka',sans-serif;font-size:2.1rem;display:block;color:var(--gold);}
+.stat span{color:var(--ink-dim);font-size:.85rem;font-family:'Space Mono',monospace;letter-spacing:.05em;}
+
+/* ---------- CONNECT / SOCIALS ---------- */
+.connect-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+@media(max-width:860px){.connect-grid{grid-template-columns:1fr;}}
+.social-card{
+  position:relative;border-radius:var(--radius);border:1px solid var(--line);
+  padding:38px 30px;overflow:hidden;background:var(--bg-alt);
+  transition:transform .5s var(--ease), border-color .4s;
+  display:flex;flex-direction:column;gap:26px;min-height:220px;justify-content:space-between;
+}
+.social-card:hover{transform:translateY(-8px);border-color:var(--line-strong);}
+.social-card .sc-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.social-card .sc-icon{
+  width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:var(--bg-alt2);transition:transform .5s var(--ease), background .4s;
+}
+.social-card:hover .sc-icon{transform:rotate(-8deg) scale(1.05);}
+.social-card .sc-icon svg{width:24px;height:24px;}
+.social-card .sc-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease);}
+.social-card .sc-arrow svg{width:14px;height:14px;transition:transform .4s var(--ease);}
+.social-card:hover .sc-arrow{background:var(--gold);border-color:var(--gold);}
+.social-card:hover .sc-arrow svg{transform:rotate(45deg);}
+.social-card:hover .sc-arrow svg path{stroke:#191305;}
+.social-card h3{font-size:1.5rem;}
+.social-card p{color:var(--ink-dim);font-size:.92rem;}
+.social-card .handle{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--gold);}
+.yt-glow:hover{box-shadow:0 30px 60px rgba(255,80,80,.08);}
+.ig-glow:hover{box-shadow:0 30px 60px rgba(200,80,255,.08);}
+.fb-glow:hover{box-shadow:0 30px 60px rgba(80,130,255,.08);}
+
+/* ---------- CTA BAND ---------- */
+.cta-band{
+  border-radius:32px;background:linear-gradient(135deg,var(--bg-alt),var(--bg-alt2));
+  border:1px solid var(--line);padding:80px 50px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,var(--violet-soft),transparent 65%);top:-220px;left:50%;transform:translateX(-50%);
+}
+.cta-band h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:20px;position:relative;}
+.cta-band p{color:var(--ink-dim);max-width:460px;margin:0 auto 34px;position:relative;font-size:1.05rem;}
+.cta-band .hero-ctas{justify-content:center;position:relative;opacity:1;transform:none;}
+@media(max-width:640px){.cta-band{padding:56px 24px;}}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:60px 0 40px;position:relative;z-index:2;}
+.footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin-bottom:40px;}
+.footer-socials{display:flex;gap:14px;}
+.footer-socials a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);}
+.footer-socials a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px);}
+.footer-socials a:hover svg path{stroke:#191305;fill:#191305;}
+.footer-socials svg{width:18px;height:18px;}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink-dim);font-size:.82rem;font-family:'Space Mono',monospace;}
+.back-top{display:flex;align-items:center;gap:8px;color:var(--ink-dim);transition:color .3s;}
+.back-top:hover{color:var(--gold);}
+.back-top svg{width:14px;height:14px;}
+
+/* cursor trail dot */
+.cursor-dot{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:9999;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .25s,height .25s;display:none;}
+@media(hover:hover) and (pointer:fine){.cursor-dot{display:block;}}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="grain"></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand" aria-label="sleepandas home">
+      <svg class="brand-mark" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <linearGradient id="bearGradNav" x1="15" y1="8" x2="85" y2="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--ink)"/>
+            <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 78%, var(--violet) 22%)"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="28" cy="25" rx="11.5" ry="12.5" fill="url(#bearGradNav)" transform="rotate(-12 28 25)"/>
+        <ellipse cx="72" cy="25" rx="11.5" ry="12.5" fill="url(#bearGradNav)" transform="rotate(12 72 25)"/>
+        <path d="M50 34C22 34 9 55 13 71C17 87 33 92 50 92C67 92 83 87 87 71C91 55 78 34 50 34Z" fill="url(#bearGradNav)"/>
+        <path d="M30 55Q40 46 50 54" stroke="var(--bg)" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+        <path d="M30 55L25 52" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M50 54Q60 46 70 55" stroke="var(--bg)" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+        <path d="M70 55L75 52" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round"/>
+        <ellipse cx="50" cy="66" rx="4.6" ry="3.4" fill="var(--bg)"/>
+        <path d="M50 70Q50 76 44 78" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+        <path d="M87 7A9 9 0 1 0 87 25A6.6 6.6 0 1 1 87 7Z" fill="var(--gold)"/>
+        <circle cx="95" cy="18" r="1.3" fill="var(--gold)"/>
+      </svg>
+      <span class="brand-word">sleep<span>andas</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#content">Content</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="mode-toggle" id="modeToggle" aria-label="Toggle day and night mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="var(--ink)"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="var(--ink)"/><g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v2.6M12 19.4V22M22 12h-2.6M4.6 12H2M19 5l-1.8 1.8M6.8 17.2 5 19M19 19l-1.8-1.8M6.8 6.8 5 5"/></g></svg>
+      </button>
+      <a href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="var(--bg)"><path d="M21.6 7.2s-.2-1.5-.8-2.2c-.8-.9-1.7-.9-2.1-1C15.9 3.8 12 3.8 12 3.8h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1 1-.6.7-.8 2.2-.8 2.2S2.2 9 2.2 10.8v1.4c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.8.9 1.9.9 2.4 1 1.7.2 7.4.2 7.4.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-1 .6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6ZM9.9 14.6V8.6l5.6 3-5.6 3Z"/></svg>
+        <span>Watch</span>
+      </a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#content" class="mm-link">Content</a>
+  <a href="#about" class="mm-link">About</a>
+  <a href="#connect" class="mm-link">Connect</a>
+  <a href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener" class="btn-primary mm-cta">Watch on YouTube</a>
+</div>
+
+<div id="smoothWrapper"><div id="smoothContent">
+
+<!-- ================= HERO ================= -->
+<div id="top"></div>
+<section class="hero" id="heroSection">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">01:04 AM &middot; sleepandas</p>
+      <h1>
+        <span class="line"><span>Content so good,</span></span>
+        <span class="line"><span>it's basically a</span></span>
+        <span class="line"><span class="accent">dream.</span></span>
+      </h1>
+      <p class="sub">Viral clips, made for the night owls and the scroll-till-3am crowd. New drops, no snoozing.</p>
+      <div class="hero-ctas">
+        <a href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="#191305"><path d="M8 5v14l11-7-11-7Z"/></svg>
+          Watch the latest
+        </a>
+        <a href="#connect" class="btn-secondary">
+          Follow everywhere
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="bear-stage">
+      <div class="glow-ring"></div>
+      <span class="zzz zzz1">Z</span>
+      <span class="zzz zzz2">z</span>
+      <span class="zzz zzz3">z</span>
+      <svg class="bear" viewBox="0 0 300 300" fill="none">
+        <defs>
+          <linearGradient id="bearGradHero" x1="45" y1="30" x2="255" y2="285" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--ink)"/>
+            <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 78%, var(--violet) 22%)"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="84" cy="75" rx="34.5" ry="37.5" fill="url(#bearGradHero)" transform="rotate(-12 84 75)"/>
+        <ellipse cx="216" cy="75" rx="34.5" ry="37.5" fill="url(#bearGradHero)" transform="rotate(12 216 75)"/>
+        <ellipse cx="84" cy="78" rx="14" ry="16" fill="var(--bg)" opacity=".14" transform="rotate(-12 84 78)"/>
+        <ellipse cx="216" cy="78" rx="14" ry="16" fill="var(--bg)" opacity=".14" transform="rotate(12 216 78)"/>
+        <path d="M150 102C66 102 27 165 39 213C51 261 99 276 150 276C201 276 249 261 261 213C273 165 234 102 150 102Z" fill="url(#bearGradHero)"/>
+        <path d="M90 165Q120 138 150 162" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M90 165L75 156" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 162Q180 138 210 165" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M210 165L225 156" stroke="var(--bg)" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="150" cy="198" rx="14" ry="10.2" fill="var(--bg)"/>
+        <path d="M150 210Q150 228 132 234" stroke="var(--bg)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>SCROLL</span><span class="stick"></span></div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span><i></i>Viral clips <b>daily</b></span>
+    <span><i></i><b>Made</b> for night owls</span>
+    <span><i></i>New drops <b>weekly</b></span>
+    <span><i></i>Follow the <b>bear</b></span>
+    <span><i></i>Viral clips <b>daily</b></span>
+    <span><i></i><b>Made</b> for night owls</span>
+    <span><i></i>New drops <b>weekly</b></span>
+    <span><i></i>Follow the <b>bear</b></span>
+  </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<section id="content">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">11:58 PM &middot; on the feed</p>
+      <h2>Fresh off the upload.</h2>
+      <p>A running feed of what's hitting right now — drop in your real thumbnails and links whenever you post.</p>
+    </div>
+
+    <div class="card-grid">
+      <a class="card reveal" href="https://youtu.be/dooSi7eMfqI" target="_blank" rel="noopener">
+        <div class="card-inner" data-tilt>
+          <img class="card-thumb" src="https://img.youtube.com/vi/dooSi7eMfqI/hqdefault.jpg" alt="" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-glow"></div>
+          <span class="card-tag">Most viral</span>
+          <div class="card-bottom">
+            <div class="card-play">
+              <svg viewBox="0 0 24 24" fill="var(--bg)"><path d="M8 5v14l11-7-11-7Z"/></svg>
+            </div>
+            <h3 style="margin-top:16px;">The one that blew up</h3>
+            <p>Our top-performing clip. Tap to watch.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://youtu.be/N_xPgc90saw" target="_blank" rel="noopener" style="transition-delay:.08s;">
+        <div class="card-inner" data-tilt>
+          <img class="card-thumb" src="https://img.youtube.com/vi/N_xPgc90saw/hqdefault.jpg" alt="" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-glow"></div>
+          <span class="card-tag">Fan favorite</span>
+          <div class="card-bottom">
+            <div class="card-play">
+              <svg viewBox="0 0 24 24" fill="var(--bg)"><path d="M8 5v14l11-7-11-7Z"/></svg>
+            </div>
+            <h3 style="margin-top:16px;">Community's pick</h3>
+            <p>The clip your audience keeps sharing.</p>
+          </div>
+        </div>
+      </a>
+
+      <a class="card reveal" href="https://youtu.be/agNC7_HgTu4" target="_blank" rel="noopener" style="transition-delay:.16s;">
+        <div class="card-inner" data-tilt>
+          <img class="card-thumb" src="https://img.youtube.com/vi/agNC7_HgTu4/hqdefault.jpg" alt="" loading="lazy">
+          <div class="card-shade"></div>
+          <div class="card-glow"></div>
+          <span class="card-tag">Just posted</span>
+          <div class="card-bottom">
+            <div class="card-play">
+              <svg viewBox="0 0 24 24" fill="var(--bg)"><path d="M8 5v14l11-7-11-7Z"/></svg>
+            </div>
+            <h3 style="margin-top:16px;">Latest upload</h3>
+            <p>Hot off the timeline — tap to watch.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <svg class="bear-mini" viewBox="0 0 300 300" fill="none">
+        <defs>
+          <linearGradient id="bearGradAbout" x1="45" y1="30" x2="255" y2="285" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="var(--ink)"/>
+            <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 78%, var(--violet) 22%)"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="84" cy="75" rx="34.5" ry="37.5" fill="url(#bearGradAbout)" transform="rotate(-12 84 75)"/>
+        <ellipse cx="216" cy="75" rx="34.5" ry="37.5" fill="url(#bearGradAbout)" transform="rotate(12 216 75)"/>
+        <ellipse cx="84" cy="78" rx="14" ry="16" fill="var(--bg-alt)" opacity=".3" transform="rotate(-12 84 78)"/>
+        <ellipse cx="216" cy="78" rx="14" ry="16" fill="var(--bg-alt)" opacity=".3" transform="rotate(12 216 78)"/>
+        <path d="M150 102C66 102 27 165 39 213C51 261 99 276 150 276C201 276 249 261 261 213C273 165 234 102 150 102Z" fill="url(#bearGradAbout)"/>
+        <path d="M90 165Q120 138 150 162" stroke="var(--bg-alt)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M90 165L75 156" stroke="var(--bg-alt)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M150 162Q180 138 210 165" stroke="var(--bg-alt)" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M210 165L225 156" stroke="var(--bg-alt)" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="150" cy="198" rx="14" ry="10.2" fill="var(--bg-alt)"/>
+        <path d="M150 210Q150 228 132 234" stroke="var(--bg-alt)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="about-text reveal">
+      <p class="eyebrow">02:14 AM &middot; the manifesto</p>
+      <h2 style="font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:24px;">Built by a bear who never sleeps, for people who shouldn't be up either.</h2>
+      <p><b>sleepandas</b> is a home for the clips that make you stay up ten more minutes. No filler, no fluff — just the stuff worth losing sleep over.</p>
+      <p>Every upload is picked, cut, and posted with one goal: catch your scroll and not let go.</p>
+      <div class="stat-row">
+        <div class="stat"><b>24/7</b><span>UPLOAD CYCLE</span></div>
+        <div class="stat"><b>3</b><span>PLATFORMS</span></div>
+        <div class="stat"><b>0</b><span>BORING CLIPS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONNECT ================= -->
+<section id="connect">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">04:47 AM &middot; still awake</p>
+      <h2>Find the bear everywhere.</h2>
+      <p>Pick your platform — the content's the same, the vibe just changes.</p>
+    </div>
+
+    <div class="connect-grid">
+      <a class="social-card yt-glow reveal" href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener">
+        <div class="sc-top">
+          <div class="sc-icon"><svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M21.6 7.2s-.2-1.5-.8-2.2c-.8-.9-1.7-.9-2.1-1C15.9 3.8 12 3.8 12 3.8h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1 1-.6.7-.8 2.2-.8 2.2S2.2 9 2.2 10.8v1.4c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.8.9 1.9.9 2.4 1 1.7.2 7.4.2 7.4.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-1 .6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6ZM9.9 14.6V8.6l5.6 3-5.6 3Z"/></svg></div>
+          <div class="sc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+        </div>
+        <div>
+          <h3>YouTube</h3>
+          <p class="handle">@sleepandas</p>
+        </div>
+      </a>
+
+      <a class="social-card ig-glow reveal" href="https://www.instagram.com/slepandas/" target="_blank" rel="noopener" style="transition-delay:.08s;">
+        <div class="sc-top">
+          <div class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="var(--ink)" stroke="none"/></svg></div>
+          <div class="sc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+        </div>
+        <div>
+          <h3>Instagram</h3>
+          <p class="handle">@slepandas</p>
+        </div>
+      </a>
+
+      <a class="social-card fb-glow reveal" href="https://www.facebook.com/share/1LeqjtMGbv/" target="_blank" rel="noopener" style="transition-delay:.16s;">
+        <div class="sc-top">
+          <div class="sc-icon"><svg viewBox="0 0 24 24" fill="var(--ink)"><path d="M14 9.5V7.6c0-.9.6-1.1 1-1.1h2.5V3l-3.4 0C10.7 3 10 5.6 10 7.2v2.3H8v3.6h2V21h4v-7.9h2.7l.4-3.6H14Z"/></svg></div>
+          <div class="sc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+        </div>
+        <div>
+          <h3>Facebook</h3>
+          <p class="handle">sleepandas</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <p class="eyebrow" style="justify-content:center;">05:59 AM &middot; last call</p>
+      <h2>One more clip before you sleep?</h2>
+      <p>New uploads land around the clock. Hit follow so you never miss the next one.</p>
+      <div class="hero-ctas">
+        <a href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="#191305"><path d="M8 5v14l11-7-11-7Z"/></svg>
+          Watch on YouTube
+        </a>
+        <a href="https://www.instagram.com/slepandas/" target="_blank" rel="noopener" class="btn-secondary">Follow on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="bearGradFooter" x1="15" y1="8" x2="85" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="var(--ink)"/>
+              <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 78%, var(--violet) 22%)"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="28" cy="25" rx="11.5" ry="12.5" fill="url(#bearGradFooter)" transform="rotate(-12 28 25)"/>
+          <ellipse cx="72" cy="25" rx="11.5" ry="12.5" fill="url(#bearGradFooter)" transform="rotate(12 72 25)"/>
+          <path d="M50 34C22 34 9 55 13 71C17 87 33 92 50 92C67 92 83 87 87 71C91 55 78 34 50 34Z" fill="url(#bearGradFooter)"/>
+          <path d="M30 55Q40 46 50 54" stroke="var(--bg)" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+          <path d="M30 55L25 52" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M50 54Q60 46 70 55" stroke="var(--bg)" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+          <path d="M70 55L75 52" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round"/>
+          <ellipse cx="50" cy="66" rx="4.6" ry="3.4" fill="var(--bg)"/>
+          <path d="M50 70Q50 76 44 78" stroke="var(--bg)" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+          <path d="M87 7A9 9 0 1 0 87 25A6.6 6.6 0 1 1 87 7Z" fill="var(--gold)"/>
+          <circle cx="95" cy="18" r="1.3" fill="var(--gold)"/>
+        </svg>
+        <span class="brand-word">sleep<span>andas</span></span>
+      </a>
+      <div class="footer-socials">
+        <a href="https://www.youtube.com/@sleepandas" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.7"><path d="M21.6 7.2s-.2-1.5-.8-2.2c-.8-.9-1.7-.9-2.1-1C15.9 3.8 12 3.8 12 3.8h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1 1-.6.7-.8 2.2-.8 2.2S2.2 9 2.2 10.8v1.4c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.8.9 1.9.9 2.4 1 1.7.2 7.4.2 7.4.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-1 .6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6Z"/><path d="M9.9 14.6V8.6l5.6 3-5.6 3Z" fill="var(--ink)"/></svg></a>
+        <a href="https://www.instagram.com/slepandas/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="var(--ink)" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/share/1LeqjtMGbv/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.7"><path d="M14 9.5V7.6c0-.9.6-1.1 1-1.1h2.5V3l-3.4 0C10.7 3 10 5.6 10 7.2v2.3H8v3.6h2V21h4v-7.9h2.7l.4-3.6H14Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> sleepandas. built for night owls.</span>
+      <a href="#top" class="back-top">back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+</div></div><!-- /smoothContent /smoothWrapper -->
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- STAR FIELD ---------- */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+let mouseX = 0, mouseY = 0;
+
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const count = Math.floor((canvas.width*canvas.height)/9000);
+  stars = Array.from({length: count}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    r: Math.random()*1.4+0.3,
+    a: Math.random(),
+    speed: Math.random()*0.015+0.003,
+    drift: Math.random()*0.15+0.02
+  }));
+}
+window.addEventListener('resize', resize);
+resize();
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const parX = (mouseX/canvas.width - 0.5) * 14;
+  const parY = (mouseY/canvas.height - 0.5) * 14;
+  stars.forEach(s=>{
+    s.a += s.speed;
+    const twinkle = (Math.sin(s.a*6)+1)/2;
+    ctx.beginPath();
+    ctx.arc(s.x - parX*s.drift, s.y - parY*s.drift, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(245,241,232,${0.15+twinkle*0.85})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+window.addEventListener('mousemove', e=>{
+  mouseX = e.clientX; mouseY = e.clientY;
+  const dot = document.getElementById('cursorDot');
+  dot.style.left = e.clientX+'px';
+  dot.style.top = e.clientY+'px';
+});
+
+/* ---------- HERO LOAD ---------- */
+window.addEventListener('load', ()=>{
+  requestAnimationFrame(()=>{
+    document.getElementById('heroSection').classList.add('loaded');
+  });
+});
+
+/* ---------- HEADER SCROLL STATE ---------- */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- CARD TILT ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove', e=>{
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left)/r.width;
+    const py = (e.clientY - r.top)/r.height;
+    const rx = (py-0.5)*-10;
+    const ry = (px-0.5)*10;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+    card.style.setProperty('--mx', (px*100)+'%');
+    card.style.setProperty('--my', (py*100)+'%');
+  });
+  card.addEventListener('mouseleave', ()=>{
+    card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) scale(1)';
+  });
+});
+
+/* ---------- MODE TOGGLE ---------- */
+const modeToggle = document.getElementById('modeToggle');
+modeToggle.addEventListener('click', ()=>{
+  document.documentElement.classList.toggle('day');
+});
+
+/* ---------- HAMBURGER MENU ---------- */
+const burger = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+function closeMenu(){
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+}
+burger.addEventListener('click', ()=>{
+  const isOpen = mobileMenu.classList.toggle('open');
+  burger.classList.toggle('open');
+  burger.setAttribute('aria-expanded', isOpen);
+});
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click', closeMenu));
+
+/* ================================================================
+   CINEMATIC SCROLL LAYER — inspired by edolus.com's fluid, scrubbed,
+   scroll-driven motion. Everything below is additive and degrades
+   safely (reduced-motion / touch devices get the lighter, native path).
+   ================================================================ */
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isFinePointer = window.matchMedia('(pointer:fine)').matches;
+const smoothWrapper = document.getElementById('smoothWrapper');
+const smoothContent = document.getElementById('smoothContent');
+const progressFill = document.getElementById('progressFill');
+
+let virtualScroll = 0;      // eased, "fake" scroll position driving the visuals
+let realScroll = 0;         // actual window.scrollY
+let maxScroll = 1;
+let useSmoothScroll = isFinePointer && !prefersReduced && smoothWrapper && smoothContent;
+
+function recalcBounds(){
+  const contentHeight = smoothContent.getBoundingClientRect().height;
+  document.body.style.height = useSmoothScroll ? contentHeight + 'px' : '';
+  maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+}
+
+if(useSmoothScroll){
+  smoothWrapper.classList.add('is-fixed');
+}
+recalcBounds();
+window.addEventListener('resize', recalcBounds);
+
+function tickScroll(){
+  realScroll = window.scrollY;
+
+  if(useSmoothScroll){
+    virtualScroll += (realScroll - virtualScroll) * 0.09;
+    if(Math.abs(realScroll - virtualScroll) < 0.05) virtualScroll = realScroll;
+    smoothContent.style.transform = `translate3d(0, ${-virtualScroll}px, 0)`;
+  } else {
+    virtualScroll = realScroll;
+  }
+
+  /* scroll progress bar */
+  const pct = Math.min(virtualScroll / maxScroll, 1) * 100;
+  progressFill.style.width = pct + '%';
+
+  /* hero cinematic scrub: fades/lifts/scales out as you leave it */
+  const heroH = heroSection.offsetHeight || window.innerHeight;
+  const heroProgress = Math.min(Math.max(virtualScroll / (heroH*0.9), 0), 1);
+  heroInnerEl.style.opacity = String(1 - heroProgress*1.15);
+  heroInnerEl.style.transform = `translateY(${heroProgress*70}px) scale(${1 - heroProgress*0.06})`;
+  bearStageEl.style.transform = `translateY(${heroProgress*40}px) scale(${1 - heroProgress*0.1})`;
+  scrollCueEl.style.opacity = String(Math.max(0.7 - heroProgress*2.4, 0));
+
+  /* kinetic word reveal — scrubbed by each heading's viewport position */
+  kineticWords.forEach(w=>{
+    const r = w.el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    let t = 1 - (r.top - vh*0.78) / (vh*0.42);
+    t = Math.min(Math.max(t, 0), 1);
+    w.span.style.transform = `translateY(${(1-t)*100}%) rotate(${(1-t)*4}deg)`;
+    w.span.style.opacity = String(t);
+  });
+
+  requestAnimationFrame(tickScroll);
+}
+
+/* prep hero + section refs used above */
+const heroSection = document.getElementById('heroSection');
+const heroInnerEl = document.querySelector('.hero-inner');
+const bearStageEl = document.querySelector('.bear-stage');
+const scrollCueEl = document.querySelector('.scroll-cue');
+
+/* wrap every section-head / cta-band heading's words for kinetic reveal */
+const kineticWords = [];
+document.querySelectorAll('.section-head h2, .cta-band h2').forEach(h=>{
+  const text = h.textContent.trim();
+  h.textContent = '';
+  text.split(' ').forEach((word, i)=>{
+    const outer = document.createElement('span');
+    outer.style.display = 'inline-block';
+    outer.style.overflow = 'hidden';
+    outer.style.verticalAlign = 'top';
+    const inner = document.createElement('span');
+    inner.className = 'word';
+    inner.textContent = word + (i < text.split(' ').length-1 ? '\u00A0' : '');
+    inner.style.transform = 'translateY(100%)';
+    inner.style.opacity = '0';
+    outer.appendChild(inner);
+    h.appendChild(outer);
+    kineticWords.push({el:outer, span:inner});
+  });
+});
+
+recalcBounds();
+requestAnimationFrame(tickScroll);
+
+/* ---------- MAGNETIC BUTTONS ---------- */
+if(isFinePointer && !prefersReduced){
+  document.querySelectorAll('.btn-primary, .btn-secondary, .mode-toggle, .card-play, .social-card .sc-arrow').forEach(btn=>{
+    btn.style.transition = 'transform .25s var(--ease)';
+    btn.addEventListener('mousemove', e=>{
+      const r = btn.getBoundingClientRect();
+      const mx = e.clientX - (r.left + r.width/2);
+      const my = e.clientY - (r.top + r.height/2);
+      btn.style.transform = `translate(${mx*0.28}px, ${my*0.32}px)`;
+    });
+    btn.addEventListener('mouseleave', ()=>{
+      btn.style.transform = 'translate(0,0)';
+    });
+  });
+}
+</script>
+</body>
+</html>
